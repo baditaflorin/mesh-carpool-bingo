@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Bingo } from "./features/bingo/Bingo";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -10,7 +10,7 @@ const STORAGE = {
 };
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [myName, setMyName] = useState(() => localStorage.getItem(STORAGE.name) ?? "");
 
   useEffect(() => {
