@@ -9,7 +9,9 @@ type ClaimRec = { by: string; at: number };
 
 type Props = {
   roomId: string;
-  myName: string;
+  /** The name as it stands in the field; empty for somebody who typed none. */
+  typedName: string;
+  onMyNameChange: (next: string) => void;
 };
 
 // Random 6-hex disambiguator so two players with the same name in the same
@@ -28,11 +30,13 @@ function getOrCreatePlayerSuffix(): string {
   return created;
 }
 
-export function Bingo({ roomId, myName }: Props) {
+export function Bingo({ roomId, typedName, onMyNameChange }: Props) {
   const [armed, setArmed] = useState(false);
   const [card, setCard] = useState<string[]>([]);
   const [claims, setClaims] = useState<Record<string, ClaimRec>>({});
   const [winner, setWinner] = useState<string | null>(null);
+  // Two people without a name must not look like one: claims belong to a name.
+  const myName = typedName.trim() || `Player ${getOrCreatePlayerSuffix().slice(0, 3)}`;
   const myId = useMemo(() => `${myName}|${getOrCreatePlayerSuffix()}`, [myName]);
   const haptic = useVibration();
 
@@ -117,10 +121,18 @@ export function Bingo({ roomId, myName }: Props) {
       <div className="bingo-arm">
         <h1>mesh-carpool-bingo</h1>
         <p>
-          Road-trip bingo. Each phone gets a unique 5×5 card derived from this room + your name.
-          Spot something? Tap to claim. Claims are shared across all phones in the car — first to a
-          row, column, or diagonal wins snacks at the next stop.
+          Bingo for the road. Every phone gets a card of its own. You see something that is on it?
+          Tap it, and it counts on every phone in the car. The first full line wins the snacks.
         </p>
+        <label className="bingo-arm-name">
+          Your name
+          <input
+            value={typedName}
+            onChange={(e) => onMyNameChange(e.target.value)}
+            maxLength={32}
+            autoComplete="nickname"
+          />
+        </label>
         <button type="button" className="bingo-arm-button" onClick={() => setArmed(true)}>
           Get my card as <strong>{myName}</strong>
         </button>

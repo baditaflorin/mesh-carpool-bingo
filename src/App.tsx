@@ -20,18 +20,6 @@ export function App() {
     localStorage.setItem(STORAGE.name, myName);
   }, [myName]);
 
-  // On first load with no name set, pop open MeshShell's settings drawer so the
-  // user can enter their name (preserves the pre-migration behavior).
-  useEffect(() => {
-    if (myName) return;
-    const id = requestAnimationFrame(() => {
-      document.querySelector<HTMLButtonElement>(".mesh-settings-fab")?.click();
-    });
-    return () => cancelAnimationFrame(id);
-    // Only run once on mount; we intentionally don't react to myName changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   return (
     <MeshShell
       config={appConfig}
@@ -39,7 +27,7 @@ export function App() {
       onRoomChange={setRoomId}
       settingsExtras={<SettingsExtras myName={myName} onMyNameChange={setMyName} />}
     >
-      <Bingo roomId={roomId} myName={myName || "Anonymous"} />
+      <Bingo roomId={roomId} typedName={myName} onMyNameChange={setMyName} />
     </MeshShell>
   );
 }

@@ -56,6 +56,25 @@ body,
   margin: 0 0 1.5rem;
 }
 
+.bingo-arm-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: min(100%, 18rem);
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+}
+.bingo-arm-name input {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-align: center;
+}
 .bingo-arm-button {
   font-size: 1.05rem;
   padding: 1rem 2rem;
@@ -72,14 +91,17 @@ body,
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: max(env(safe-area-inset-top), 1rem) 0.5rem max(env(safe-area-inset-bottom), 1rem);
+  padding: max(env(safe-area-inset-top), 0.75rem) 0.5rem max(env(safe-area-inset-bottom), 3rem);
   gap: 0.6rem;
 }
 
 .bingo-hud {
   display: flex;
-  justify-content: space-between;
-  padding: 0 1rem;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.9rem;
+  /* the Invite and settings buttons live on the right */
+  padding: 0 8.5rem 0 0.5rem;
   font-size: 0.85rem;
   color: var(--muted);
 }
